@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ruvi - The AI Superapp Powered by Web3</title>
+    <meta name="description" content="Ruvi is a next-gen AI superapp powered by Web3, combining text, image, audio, and video generation with a reward-driven token economy. Join the $RUVI presale and earn by helping train our native AI model.">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo img {
+            height: 45px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #ff6f61;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #ff6f61;
+            color: white;
+            border: 2px solid #ff6f61;
+        }
+        
+        .btn-primary:hover {
+            background: transparent;
+            color: #ff6f61;
+        }
+        
+        .btn-white {
+            background: white;
+            color: #333;
+            border: 2px solid white;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8rem 0 4rem;
+            text-align: center;
+            margin-top: 70px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            background: #4caf50;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            display: inline-block;
+        }
+        
+        .section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-card h5 {
+            color: #ff6f61;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+        
+        .tokenomics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .progress-bar {
+            margin-bottom: 1.5rem;
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .progress-track {
+            background: #e0e0e0;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #ff6f61;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #ff6f61;
+            margin-bottom: 0.5rem;
+        }
+        
+        .roadmap-item {
+            background: white;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .roadmap-item h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .roadmap-date {
+            color: #ff6f61;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .roadmap-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .roadmap-item li {
+            padding: 0.5rem 0;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .roadmap-item li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #ff6f61;
+            font-weight: bold;
+        }
+        
+        .faq-item {
+            background: white;
+            margin: 1rem 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .faq-question {
+            padding: 1.5rem;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .faq-answer {
+            padding: 1.5rem;
+            color: #666;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .social-links a {
+            background: #555;
+            color: white;
+            padding: 0.5rem;
+            border-radius: 50%;
+            text-decoration: none;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .bg-light {
+            background: #f8f9fa;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .tokenomics-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="wp-content/uploads/2025/03/Ruvi-AI-v3-extended-light-3.svg" alt="Ruvi AI">
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#tokenomics">Tokenomics</a></li>
+                        <li><a href="#ecosystem">Ecosystem</a></li>
+                        <li><a href="#roadmap">Roadmap</a></li>
+                        <li><a href="#faqs">FAQs</a></li>
+                        <li><a href="https://docs.ruvi.io/">WhitePaper</a></li>
+                    </ul>
+                </nav>
+                <a href="https://presale.ruvi.io/" class="btn btn-primary">Join Presale</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="badge">Presale is Live! 🚀</div>
+            <h1>The AI SuperApp Powered by Web3</h1>
+            <p>Ruvi is an all-in-one AI platform for text, image, audio, and video generation—combined with tokenized rewards & user-powered model training. Backed by the $RUVI Token and already in public beta, Ruvi is a unique chance to invest early in the future of decentralized AI.</p>
+            <div class="hero-buttons">
+                <a href="https://web.ruvi.io/register" class="btn btn-white">Try RUVI AI</a>
+                <a href="https://presale.ruvi.io/" class="btn btn-primary">Join Presale</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">What is Ruvi AI?</h2>
+            <div class="text-center">
+                <p style="font-size: 1.25rem; max-width: 800px; margin: 0 auto;">
+                    Ruvi is an all-in-one AI SuperApp that lets users generate text, images, audio, and video—instantly, from a single platform. Built on Web3, Ruvi rewards users who help train its native AI model through a unique user-driven feedback system, earning $RUVI tokens in return. Ruvi is not just a tool—it's an ecosystem where creators, contributors, and investors all benefit from the platform's growth.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section">
+        <div class="container">
+            <h2 class="section-title">Ruvi AI is Packed With Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h5>Content Generation</h5>
+                    <p>Generate high-quality content in seconds using cutting-edge AI models across multiple media types—all from one platform.</p>
+                </div>
+                <div class="feature-card">
+                    <h5>Ready-Made Templates</h5>
+                    <p>Plug-and-play templates for blog posts, social media, emails, and more—designed to simplify content creation for any use case.</p>
+                </div>
+                <div class="feature-card">
+                    <h5>User-Driven AI Training</h5>
+                    <p>Provide feedback on AI outputs or complete micro-tasks to improve Ruvi's native model—and earn $RUVI tokens as a reward.</p>
+                </div>
+                <div class="feature-card">
+                    <h5>$RUVI Token & Staking</h5>
+                    <p>Unlock premium tools and features using our native $RUVI Token, or stake tokens to earn rewards and access platform perks.</p>
+                </div>
+                <div class="feature-card">
+                    <h5>Governance</h5>
+                    <p>Shape Ruvi's roadmap and model evolution both as a platform and an ecosystem by voting on proposals with your $RUVI holdings.</p>
+                </div>
+                <div class="feature-card">
+                    <h5>Web & Mobile Access</h5>
+                    <p>Use Ruvi anytime, anywhere—with a web-based interface live now, and mobile apps for iOS & Android launching soon.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tokenomics" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Tokenomics</h2>
+            <p class="text-center" style="font-size: 1.125rem; margin-bottom: 3rem;">Learn more about our tokenomics and upcoming Presale event for our native $RUVI Token.</p>
+            
+            <div class="tokenomics-grid">
+                <div>
+                    <h3>About $RUVI Token</h3>
+                    <p>$RUVI is the utility and governance token powering the Ruvi ecosystem. It unlocks access to premium features, rewards users for contributing to AI training, and gives holders a voice in platform governance.</p>
+                    
+                    <h4 style="margin-top: 2rem;">Token Utility</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>✓ Unlock advanced AI tools and templates</li>
+                        <li>✓ Earn rewards for training contributions and feedback</li>
+                        <li>✓ Stake $RUVI to access perks and participate in governance</li>
+                        <li>✓ Vote on proposals and help shape Ruvi's future</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3>Token Distribution</h3>
+                    <p><strong>Total Supply</strong>: 5,000,000,000 $RUVI</p>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-info">
+                            <span>Presale</span>
+                            <span>30%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 30%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-info">
+                            <span>Ecosystem & Rewards</span>
+                            <span>25%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 25%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-info">
+                            <span>Platform Treasury</span>
+                            <span>15%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 15%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-info">
+                            <span>Partnerships & Growth</span>
+                            <span>15%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 15%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-info">
+                            <span>Liquidity Provision</span>
+                            <span>10%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 10%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-info">
+                            <span>Team & Advisors</span>
+                            <span>5%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                    
+                    <a href="https://presale.ruvi.io/" class="btn btn-primary" style="margin-top: 1rem;">Buy $RUVI</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ecosystem" class="section">
+        <div class="container">
+            <h2 class="section-title">Ecosystem Highlights</h2>
+            <p class="text-center" style="font-size: 1.125rem; margin-bottom: 3rem;">Ruvi isn't just an AI tool—it's an evolving ecosystem that blends innovative technology with community ownership.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h5>Cross-Platform Access</h5>
+                    <p>Ruvi is currently live on web and fully optimized for desktop and mobile browsers. Native mobile apps for iOS and Android are in active development.</p>
+                </div>
+                <div class="feature-card">
+                    <h5>AI Trained by the Community</h5>
+                    <p>Unlike closed AI systems, Ruvi allows users to actively shape and improve its native AI models through feedback and contributions.</p>
+                </div>
+                <div class="feature-card">
+                    <h5>Governance & Decentralization</h5>
+                    <p>Ruvi will gradually transition to a decentralized governance model, giving $RUVI holders the ability to propose and vote on key decisions.</p>
+                </div>
+                <div class="feature-card">
+                    <h5>Creator Marketplace & Developer API</h5>
+                    <p>Ruvi's long-term vision includes a creator economy and APIs/SDKs for developers to build third-party tools and integrations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Let The Numbers Talk</h2>
+            <p class="text-center" style="font-size: 1.25rem; margin-bottom: 3rem;">Ruvi is the most fast-growing AI platform in 2025!</p>
+            
+            <div class="stats-grid">
+                <div>
+                    <div class="stat-number">15K+</div>
+                    <h6>Community Members</h6>
+                </div>
+                <div>
+                    <div class="stat-number">25+</div>
+                    <h6>AI Tools</h6>
+                </div>
+                <div>
+                    <div class="stat-number">2M+</div>
+                    <h6>In Private Funding</h6>
+                </div>
+                <div>
+                    <div class="stat-number">25+</div>
+                    <h6>Staff Members</h6>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="roadmap" class="section">
+        <div class="container">
+            <h2 class="section-title">Roadmap</h2>
+            <p class="text-center" style="margin-bottom: 3rem;">Ruvi AI has been in development since early 2024 and we are finally live in public beta. Here's a look at where we've been—and where we're going.</p>
+            
+            <div class="roadmap-item">
+                <h4>✅ Foundation</h4>
+                <div class="roadmap-date">Q1-Q4 2024</div>
+                <ul>
+                    <li>Core AI development: text, image, audio, video tools</li>
+                    <li>Internal alpha testing & closed feedback loop</li>
+                    <li>$RUVI token design & Web3 architecture planning</li>
+                    <li>Brand, identity, and platform UX foundation</li>
+                </ul>
+            </div>
+            
+            <div class="roadmap-item">
+                <h4>🚀 Public Beta & Presale</h4>
+                <div class="roadmap-date">Q1 - Q2 2025</div>
+                <ul>
+                    <li>Public beta launch of Ruvi Web App (March 2025)</li>
+                    <li>Most AI tools live (Web2); Web3 features in progress</li>
+                    <li>Launch of $RUVI token presale (7-phase structure)</li>
+                    <li>Native AI model training with user feedback begins</li>
+                    <li>Mobile app enters internal testing</li>
+                </ul>
+            </div>
+            
+            <div class="roadmap-item">
+                <h4>💸 Token Launch & Web3 Integration</h4>
+                <div class="roadmap-date">Q3 - Q4 2025</div>
+                <ul>
+                    <li>Token Listing on CEXs and DEXs</li>
+                    <li>Web3 wallet, staking, and token-based access go live</li>
+                    <li>Ruvi mobile app launches (iOS & Android)</li>
+                    <li>Start of governance rollout and DAO framework</li>
+                </ul>
+            </div>
+            
+            <div class="roadmap-item">
+                <h4>🌐 Ecosystem Expansion</h4>
+                <div class="roadmap-date">Q1 - Q2 2026</div>
+                <ul>
+                    <li>Native AI model v1 release</li>
+                    <li>Creator marketplace and monetization tools</li>
+                    <li>API/SDK launch for developers</li>
+                    <li>Cross-platform improvements (voice input, AR support)</li>
+                </ul>
+            </div>
+            
+            <div class="roadmap-item">
+                <h4>🏛️ DAO & Global Growth</h4>
+                <div class="roadmap-date">Q2 - Q4 2026</div>
+                <ul>
+                    <li>Full governance and proposal system activated</li>
+                    <li>Community-led model training oversight</li>
+                    <li>Staking-based voting tiers and loyalty rewards</li>
+                    <li>Cross-chain integration and scaling infrastructure</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="faqs" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Having Questions? Check our FAQs</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">What is Ruvi?</div>
+                <div class="faq-answer">
+                    Ruvi is a Web3-powered AI superapp that combines text, image, audio, and video generation into one seamless platform. Users can create content, earn $RUVI tokens by helping train the native AI model, and eventually participate in platform governance.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">How do I buy $RUVI tokens?</div>
+                <div class="faq-answer">
+                    You can purchase $RUVI tokens during our ongoing presale. Simply connect your wallet on the official Ruvi Dashboard, choose the amount you wish to buy, and complete the transaction using supported cryptocurrencies (ETH, USDC or USDT).
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Can I earn rewards on Ruvi without buying tokens?</div>
+                <div class="faq-answer">
+                    Yes! Users can earn $RUVI tokens by contributing to the platform—such as giving feedback on AI outputs, completing micro-training tasks, or referring new users. These contributions help improve Ruvi's AI while rewarding the community.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Is Ruvi available on mobile?</div>
+                <div class="faq-answer">
+                    A fully-featured mobile app for iOS and Android is currently in development. In the meantime, Ruvi is available via web browser on both desktop and mobile devices.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">What makes Ruvi different from other AI platforms?</div>
+                <div class="faq-answer">
+                    Ruvi combines multi-modal AI content creation with tokenized incentives, community participation, and long-term decentralization. Unlike traditional AI tools, Ruvi lets users shape the future of the platform—and earn from it—through $RUVI.
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <p>If you still have doubts or need assistance, check our documentation or join our community to interact with other Ruvi AI users and investors.</p>
+                <a href="https://docs.ruvi.io/" class="btn btn-primary" style="margin-top: 1rem;">Documentation</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <img src="wp-content/uploads/2025/03/Ruvi-AI-v3-extended-light-3.svg" alt="Ruvi AI" style="height: 45px; margin-bottom: 1rem;">
+                    <p>The most advanced AI SuperApp.</p>
+                </div>
+                <div>
+                    <h4 style="color: #ff6f61; margin-bottom: 1rem;">Follow us on</h4>
+                    <div class="social-links">
+                        <a href="https://t.me/ruviofficial" target="_blank">TG</a>
+                        <a href="https://linktr.ee/ruviai" target="_blank">★</a>
+                        <a href="https://x.com/RuviAI" target="_blank">X</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#tokenomics">Tokenomics</a>
+                <a href="#ecosystem">Ecosystem</a>
+                <a href="#roadmap">Roadmap</a>
+                <a href="#faqs">FAQs</a>
+                <a href="https://docs.ruvi.io/">WhitePaper</a>
+            </div>
+            
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #555;">
+                <p>© 2025 | Ruvi AI - All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
